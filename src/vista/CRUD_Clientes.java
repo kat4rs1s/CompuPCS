@@ -1,0 +1,425 @@
+
+package vista;
+
+import controlador.ClienteController;
+import java.awt.Font;
+import java.util.List;
+import modelo.Cliente;
+import javax.swing.table.DefaultTableModel;
+import javax.swing.JOptionPane;
+
+
+
+/**
+ *
+ * @author Franklin
+ */
+public class CRUD_Clientes extends javax.swing.JInternalFrame {
+    
+    private final ClienteController ctrl = new ClienteController();
+
+    /**
+     * Creates new form CRUD_Productos
+     */
+    public CRUD_Clientes() {
+        initComponents();        
+        
+        // Propiedades del JInternalFrame
+        setClosable(true);     // Permite cerrar
+        setIconifiable(true);  // Permite minimizar
+        setMaximizable(true);  // Permite maximizar
+        setResizable(true);    // Permite redimensionar
+        setTitle("Gestión de Clientes");
+        
+        
+        //Desactivar la edicion de celdas
+        jTableCLIENTES.setDefaultEditor(Object.class, null);
+        
+        
+        cargarTabla();
+        // Desactivo el text fiel que tiene el ID
+        jTxtID.setEnabled(false);               
+    }
+    
+    // 1) Registrar click en la tabla 
+    private void cargarTabla() {        
+        List<Cliente> lista = ctrl.listarClientes();        
+        DefaultTableModel modelo = new DefaultTableModel(                   
+                new Object[]{"ID CLIENTE","NOMBRES","APELLIDOS","RUC","TELEFONO","CORREO"}, 0);        
+        for (Cliente c : lista) {            
+            modelo.addRow(new Object[]{ 
+                c.getID_Cliente(),
+                c.getNombres(),
+                c.getApellidos(),
+                c.getRUC(),
+                c.getTelefono(),
+                c.getCorreo()                         
+            });        
+        }        
+        jTableCLIENTES.setModel(modelo);
+                
+        // Para que no se pueda mover las columnas en el formulario
+        jTableCLIENTES.getTableHeader().setReorderingAllowed(false);
+        // Ajuste de anchos de columna
+        configurarColumnasTabla();
+        //alinearColumnasDerecha(5, 6); // Índices de "Cantidad" y "Precio"
+        centrarEncabezadoTabla();
+    }
+    
+    private void centrarEncabezadoTabla() {        
+        javax.swing.table.JTableHeader header = jTableCLIENTES.getTableHeader();
+        javax.swing.table.DefaultTableCellRenderer renderer = 
+        (javax.swing.table.DefaultTableCellRenderer) header.getDefaultRenderer();
+        renderer.setHorizontalAlignment(javax.swing.JLabel.CENTER);
+        header.repaint();
+    }
+    
+    private void configurarColumnasTabla() {
+        jTableCLIENTES.setAutoResizeMode(jTableCLIENTES.AUTO_RESIZE_OFF);
+        // Para cambiar el tamaño de los encabezado de las tablas
+        jTableCLIENTES.getTableHeader().setFont(new Font("segoe UI", Font.BOLD, 15));
+        
+        jTableCLIENTES.setRowHeight(25); // Agrandar las celdas
+        jTableCLIENTES.getColumnModel().getColumn(0).setPreferredWidth(100);  // ID
+        jTableCLIENTES.getColumnModel().getColumn(1).setPreferredWidth(210); // Nombres
+        jTableCLIENTES.getColumnModel().getColumn(2).setPreferredWidth(210); // Apellidos
+        jTableCLIENTES.getColumnModel().getColumn(3).setPreferredWidth(150); // DNI
+        jTableCLIENTES.getColumnModel().getColumn(4).setPreferredWidth(150);  // Telefono
+        jTableCLIENTES.getColumnModel().getColumn(5).setPreferredWidth(280);  // Correo
+    }
+    
+    /*private void alinearColumnasDerecha(int... columnas) {
+        javax.swing.table.DefaultTableCellRenderer derecha = new javax.swing.table.DefaultTableCellRenderer();
+        derecha.setHorizontalAlignment(javax.swing.JLabel.RIGHT);
+
+        for (int col : columnas) {
+        jTableCLIENTES.getColumnModel().getColumn(col).setCellRenderer(derecha);
+        }
+    }*/
+    
+    
+    // 2) Método que carga los campos del registro seleccionado
+    private void cargarDatosSeleccionados() {
+        DefaultTableModel model = (DefaultTableModel) jTableCLIENTES.getModel();
+        int fila = jTableCLIENTES.getSelectedRow();
+        if (fila >= 0) {
+        jTxtID.setText(model.getValueAt(fila, 0).toString());
+        jTxtNOMBRES.setText(model.getValueAt(fila, 1).toString());
+        jTxtAPELLIDOS.setText(model.getValueAt(fila, 2).toString());
+        jTxtDNI.setText(model.getValueAt(fila, 3).toString());
+        jTxtTELEFONO.setText(model.getValueAt(fila, 4).toString());
+        jTxtCORREO.setText(model.getValueAt(fila, 5).toString());
+        }
+    }
+    
+    // 3) Limpia todos los campos (para “Nuevo”)
+    private void limpiarCampos() {
+        jTxtID.setText("");
+        jTxtNOMBRES.setText("");
+        jTxtAPELLIDOS.setText("");
+        jTxtDNI.setText("");
+        jTxtTELEFONO.setText("");
+        jTxtCORREO.setText("");
+        jTxtNOMBRES.requestFocus();
+    }
+    
+    /**
+     * This method is called from within the constructor to initialize the form.
+     * WARNING: Do NOT modify this code. The content of this method is always
+     * regenerated by the Form Editor.
+     */
+    @SuppressWarnings("unchecked")
+    // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
+    private void initComponents() {
+
+        jPanel1 = new javax.swing.JPanel();
+        jLabel1 = new javax.swing.JLabel();
+        jLabel2 = new javax.swing.JLabel();
+        jLabel3 = new javax.swing.JLabel();
+        jLabel4 = new javax.swing.JLabel();
+        jLabel5 = new javax.swing.JLabel();
+        jLabel6 = new javax.swing.JLabel();
+        jTxtID = new javax.swing.JTextField();
+        jTxtNOMBRES = new javax.swing.JTextField();
+        jTxtAPELLIDOS = new javax.swing.JTextField();
+        jTxtDNI = new javax.swing.JTextField();
+        jTxtTELEFONO = new javax.swing.JTextField();
+        jTxtCORREO = new javax.swing.JTextField();
+        jBtnNUEVO = new javax.swing.JButton();
+        jBtnGUARDAR = new javax.swing.JButton();
+        jBtnMODIFICAR = new javax.swing.JButton();
+        jBtnELIMINAR = new javax.swing.JButton();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        jTableCLIENTES = new javax.swing.JTable();
+
+        setDefaultCloseOperation(javax.swing.WindowConstants.DO_NOTHING_ON_CLOSE);
+
+        jPanel1.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Datos Clientes", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Segoe UI", 0, 18))); // NOI18N
+
+        jLabel1.setFont(new java.awt.Font("Segoe UI", 0, 15)); // NOI18N
+        jLabel1.setText("ID:");
+
+        jLabel2.setFont(new java.awt.Font("Segoe UI", 0, 15)); // NOI18N
+        jLabel2.setText("Nombres:");
+
+        jLabel3.setFont(new java.awt.Font("Segoe UI", 0, 15)); // NOI18N
+        jLabel3.setText("Apellidos:");
+
+        jLabel4.setFont(new java.awt.Font("Segoe UI", 0, 15)); // NOI18N
+        jLabel4.setText("DNI:");
+
+        jLabel5.setFont(new java.awt.Font("Segoe UI", 0, 15)); // NOI18N
+        jLabel5.setText("Telefono:");
+
+        jLabel6.setFont(new java.awt.Font("Segoe UI", 0, 15)); // NOI18N
+        jLabel6.setText("Correo:");
+
+        jTxtID.setFont(new java.awt.Font("Segoe UI", 0, 15)); // NOI18N
+
+        jTxtNOMBRES.setFont(new java.awt.Font("Segoe UI", 0, 15)); // NOI18N
+        jTxtNOMBRES.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jTxtNOMBRESActionPerformed(evt);
+            }
+        });
+
+        jTxtAPELLIDOS.setFont(new java.awt.Font("Segoe UI", 0, 15)); // NOI18N
+        jTxtAPELLIDOS.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jTxtAPELLIDOSActionPerformed(evt);
+            }
+        });
+
+        jTxtDNI.setFont(new java.awt.Font("Segoe UI", 0, 15)); // NOI18N
+
+        jTxtTELEFONO.setFont(new java.awt.Font("Segoe UI", 0, 15)); // NOI18N
+
+        jTxtCORREO.setFont(new java.awt.Font("Segoe UI", 0, 15)); // NOI18N
+
+        jBtnNUEVO.setFont(new java.awt.Font("Segoe UI", 0, 15)); // NOI18N
+        jBtnNUEVO.setText("Nuevo");
+        jBtnNUEVO.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jBtnNUEVOActionPerformed(evt);
+            }
+        });
+
+        jBtnGUARDAR.setFont(new java.awt.Font("Segoe UI", 0, 15)); // NOI18N
+        jBtnGUARDAR.setText("Guardar");
+        jBtnGUARDAR.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jBtnGUARDARActionPerformed(evt);
+            }
+        });
+
+        jBtnMODIFICAR.setFont(new java.awt.Font("Segoe UI", 0, 15)); // NOI18N
+        jBtnMODIFICAR.setText("Modificar");
+        jBtnMODIFICAR.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jBtnMODIFICARActionPerformed(evt);
+            }
+        });
+
+        jBtnELIMINAR.setFont(new java.awt.Font("Segoe UI", 0, 15)); // NOI18N
+        jBtnELIMINAR.setText("Eliminar");
+        jBtnELIMINAR.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jBtnELIMINARActionPerformed(evt);
+            }
+        });
+
+        javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
+        jPanel1.setLayout(jPanel1Layout);
+        jPanel1Layout.setHorizontalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                            .addComponent(jLabel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(jLabel2, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(jLabel3, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(jLabel4, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(jLabel5, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(jLabel6, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jTxtNOMBRES, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 306, Short.MAX_VALUE)
+                            .addComponent(jTxtDNI, javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addComponent(jTxtTELEFONO)
+                            .addComponent(jTxtCORREO)
+                            .addComponent(jTxtID)
+                            .addComponent(jTxtAPELLIDOS)))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addComponent(jBtnELIMINAR, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(jBtnNUEVO, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(jBtnGUARDAR, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(jBtnMODIFICAR, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                        .addContainerGap())))
+        );
+        jPanel1Layout.setVerticalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addGap(15, 15, 15)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jTxtID, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel1))
+                .addGap(18, 18, 18)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jTxtNOMBRES, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel2))
+                .addGap(21, 21, 21)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jTxtAPELLIDOS, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel3))
+                .addGap(18, 18, 18)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jTxtDNI, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel4))
+                .addGap(18, 18, 18)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel5)
+                    .addComponent(jTxtTELEFONO, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel6)
+                    .addComponent(jTxtCORREO, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(89, 89, 89)
+                .addComponent(jBtnNUEVO, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
+                .addComponent(jBtnGUARDAR, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
+                .addComponent(jBtnMODIFICAR, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
+                .addComponent(jBtnELIMINAR, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(15, Short.MAX_VALUE))
+        );
+
+        jTableCLIENTES.setFont(new java.awt.Font("Segoe UI", 0, 15)); // NOI18N
+        jTableCLIENTES.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {},
+                {},
+                {},
+                {}
+            },
+            new String [] {
+
+            }
+        ));
+        jTableCLIENTES.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                jTableCLIENTESMouseClicked(evt);
+            }
+        });
+        jScrollPane1.setViewportView(jTableCLIENTES);
+
+        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
+        getContentPane().setLayout(layout);
+        layout.setHorizontalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 535, Short.MAX_VALUE)
+                .addContainerGap())
+        );
+        layout.setVerticalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(layout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(jScrollPane1))
+                .addContainerGap())
+        );
+
+        pack();
+    }// </editor-fold>//GEN-END:initComponents
+
+    private void jBtnNUEVOActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jBtnNUEVOActionPerformed
+        limpiarCampos();
+    }//GEN-LAST:event_jBtnNUEVOActionPerformed
+
+    private void jTableCLIENTESMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jTableCLIENTESMouseClicked
+       cargarDatosSeleccionados();
+    }//GEN-LAST:event_jTableCLIENTESMouseClicked
+
+    private void jBtnGUARDARActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jBtnGUARDARActionPerformed
+        Cliente c = new Cliente();
+        c.setNombres(jTxtNOMBRES.getText());
+        c.setApellidos(jTxtAPELLIDOS.getText());
+        c.setRUC(jTxtDNI.getText());
+        c.setTelefono(jTxtTELEFONO.getText());
+        c.setCorreo(jTxtCORREO.getText());
+
+        boolean ok = ctrl.crearCliente(c);
+        JOptionPane.showMessageDialog(this, ok 
+            ? "Cliente guardado con éxito" 
+            : "Error al guardar cliente");
+        cargarTabla();
+        limpiarCampos();
+    }//GEN-LAST:event_jBtnGUARDARActionPerformed
+
+    private void jBtnMODIFICARActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jBtnMODIFICARActionPerformed
+        Cliente c = new Cliente();     
+        
+        c.setID_Cliente(Integer.parseInt(jTxtID.getText()));
+        c.setNombres(jTxtNOMBRES.getText());
+        c.setApellidos(jTxtAPELLIDOS.getText());
+        c.setRUC(jTxtDNI.getText());
+        c.setTelefono(jTxtTELEFONO.getText());
+        c.setCorreo(jTxtCORREO.getText());
+
+        boolean ok = ctrl.actualizarCliente(c);
+        JOptionPane.showMessageDialog(this, ok 
+            ? "Cliente modificado con éxito" 
+            : "Error al modificar cliente");
+        cargarTabla();
+        limpiarCampos();
+    }//GEN-LAST:event_jBtnMODIFICARActionPerformed
+
+    private void jBtnELIMINARActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jBtnELIMINARActionPerformed
+        int id = Integer.parseInt(jTxtID.getText());
+        boolean ok = ctrl.eliminarCliente(id);
+        JOptionPane.showMessageDialog(this, ok 
+            ? "Cliente eliminado con éxito" 
+            : "Error al eliminar cliente");
+        cargarTabla();
+        limpiarCampos();
+        
+    }//GEN-LAST:event_jBtnELIMINARActionPerformed
+
+    private void jTxtNOMBRESActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTxtNOMBRESActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jTxtNOMBRESActionPerformed
+
+    private void jTxtAPELLIDOSActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTxtAPELLIDOSActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jTxtAPELLIDOSActionPerformed
+
+    // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton jBtnELIMINAR;
+    private javax.swing.JButton jBtnGUARDAR;
+    private javax.swing.JButton jBtnMODIFICAR;
+    private javax.swing.JButton jBtnNUEVO;
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel2;
+    private javax.swing.JLabel jLabel3;
+    private javax.swing.JLabel jLabel4;
+    private javax.swing.JLabel jLabel5;
+    private javax.swing.JLabel jLabel6;
+    private javax.swing.JPanel jPanel1;
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JTable jTableCLIENTES;
+    private javax.swing.JTextField jTxtAPELLIDOS;
+    private javax.swing.JTextField jTxtCORREO;
+    private javax.swing.JTextField jTxtDNI;
+    private javax.swing.JTextField jTxtID;
+    private javax.swing.JTextField jTxtNOMBRES;
+    private javax.swing.JTextField jTxtTELEFONO;
+    // End of variables declaration//GEN-END:variables
+}
